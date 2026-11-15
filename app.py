@@ -457,7 +457,9 @@ def invite_expiration():
 
 def invite_actif():
     fin = invite_expiration()
-    return bool(os.environ.get('INVITE_PASSWORD')) and fin is not None and datetime.now(ZoneInfo('Europe/Paris')).date() <= fin
+    return bool(invite_mdp()) and fin is not None and datetime.now(ZoneInfo('Europe/Paris')).date() <= fin
+
+def invite_mdp(): return (os.environ.get('INVITE_PASSWORD') or '').strip()   # tolere espaces / retour a la ligne saisis dans Render
 
 def est_invite(): return session.get('username') == INVITE_ID
 
@@ -467,8 +469,11 @@ def synchroniser_invite():
     if invite_actif():
         if not u:
             u = User(username=INVITE_ID, role='po', nom_complet='Invité (Product Owner)'); db.session.add(u)
-        u.role = 'po'; u.set_password(os.environ['INVITE_PASSWORD'])
-    elif u:
+        u.role = 'po'; u.set_password(invite_mdp())
+        print("Compte invite '{}' actif jusqu'au {} (mot de passe de {} caracteres)".format(INVITE_ID, invite_expiration(), len(invite_mdp())), flush=True)
+    elif invite_mdp():
+        print("Compte invite '{}' INACTIF : INVITE_JUSQU_AU absente, mal ecrite (attendu AAAA-MM-JJ) ou depassee".format(INVITE_ID), flush=True)
+    if u and not invite_actif():
         db.session.delete(u)
     db.session.commit()
 
@@ -606,10 +611,11 @@ def login():
             flash('Trop de tentatives. Réessayez dans quelques minutes.', 'error')
             return render_template('login.html')
         u = User.query.filter_by(username=request.form.get('username', '').strip().lower()).first()
-        if request.form.get('username', '').strip().lower() == INVITE_ID and os.environ.get('INVITE_PASSWORD') and not invite_actif():
+        if request.form.get('username', '').strip().lower() == INVITE_ID and invite_mdp() and not invite_actif():
             flash("Ce compte invité a expiré. Contactez Olivier Kleyer pour prolonger l'accès.", 'error')
             return render_template('login.html')
-        if u and u.check_password(request.form.get('password', '')):
+        pw = request.form.get('password', '')
+        if u and (u.check_password(pw) or (u.username == INVITE_ID and u.check_password(pw.strip()))):
             login_attempts[ip] = {'count': 0, 'locked_until': None}
             session.permanent = True
             session['user_id'] = u.id; session['role'] = u.role; session['username'] = u.username
