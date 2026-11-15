@@ -4,6 +4,7 @@
 Simulateur pedagogique de Scrum pour les cours d'Oli (ORSYS, EPITA). Flask + SQLAlchemy + SQLite, deploye sur Render (offre gratuite) depuis ce depot (branche `main`, deploiement automatique a chaque push).
 - `app.py` : modeles, regles, routes. `exemple.py` : cas ROBO AGRI. `templates/` : pages Jinja.
 - Comptes : `po` (Product Owner = formateur) et `dev1` a `dev10` (equipe). Mots de passe : variables Render `PO_PASSWORD`, `EQUIPE_PASSWORD`, `SECRET_KEY`.
+- Compte invite (PO temporaire, ex. pour un decideur qui veut tester) : variables Render `INVITE_PASSWORD` + `INVITE_JUSQU_AU` (AAAA-MM-JJ, dernier jour inclus), `INVITE_IDENTIFIANT` facultatif (defaut `invite`). Acces refuse apres la date ; pas de gestion des comptes ; exclu du RACI. Supprimer `INVITE_PASSWORD` coupe l'acces.
 - **Chaque deploiement (et chaque mise en veille Render) vide les donnees.** Parade : menu Sauvegarde (PO) -> fichier JSON a telecharger / restaurer.
 
 ## Regles de travail avec Oli

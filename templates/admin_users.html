@@ -12,7 +12,7 @@
     <button class="btn btn-primary btn-sm" style="margin-top:12px">Enregistrer les prénoms</button>
   </form>
 </div>
-<div class="card">
+{% if not est_invite %}<div class="card">
   <div class="card-title">Comptes</div>
   <table class="data-table">
     <thead><tr><th>Identifiant</th><th>Rôle</th><th>Nouveau mot de passe</th></tr></thead>
@@ -28,7 +28,7 @@
     {% endfor %}
     </tbody>
   </table>
-</div>
+</div>{% endif %}
 <div class="card" id="sauvegarde" style="border-color:#86efac">
   <div class="card-title" style="color:var(--green)">Sauvegarder / restaurer la session</div>
   <p class="small muted" style="margin-bottom:12px">Les données de l'appli peuvent disparaître (mise en veille ou redéploiement de l'hébergement). <b>Sauvegardez à la pause et en fin de séance</b> : le fichier téléchargé contient tout (calendrier, releases, features, stories, tâches, RACI, DoR/DoD, revues, rétros), sauf les pièces jointes. Pour reprendre, restaurez-le : la session actuelle est remplacée.</p>
@@ -50,13 +50,13 @@
     <button class="btn btn-primary btn-sm">Charger</button></form>
 </div>
 <div class="grid2">
-  <div class="card">
+  {% if not est_invite %}<div class="card">
     <div class="card-title">Mot de passe commun de l'équipe</div>
     <p class="small muted" style="margin-bottom:12px">Applique le même mot de passe aux comptes dev1 à dev10 (pratique en début de session).</p>
     <form method="post" action="{{ url_for('reset_passwords') }}" style="display:flex;gap:8px">
       <input type="text" name="new_password" placeholder="Mot de passe de la session" minlength="4" required>
       <button class="btn btn-primary btn-sm">Appliquer</button></form>
-  </div>
+  </div>{% endif %}
   <div class="card" style="border-color:#fca5a5">
     <div class="card-title" style="color:var(--red)">Vider le backlog</div>
     <p class="small muted" style="margin-bottom:12px">Supprime toutes les features, stories et tâches, et remet à zéro objectifs et capacités. Les paramètres et la DoD commune sont conservés.</p>

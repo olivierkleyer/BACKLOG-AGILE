@@ -443,6 +443,34 @@ def init_db():
             u = User(username='dev{}'.format(i), role='equipe', nom_complet='Équipe - dev {}'.format(i))
             u.set_password(eq_pw); db.session.add(u)
         db.session.commit()
+    synchroniser_invite()
+
+# ---------------------------------------------------------------- Compte invite (PO temporaire)
+# Variables Render : INVITE_PASSWORD (obligatoire), INVITE_JUSQU_AU (AAAA-MM-JJ, dernier jour inclus),
+# INVITE_IDENTIFIANT (facultatif, « invite » par defaut). Sans ces variables, aucun compte invite.
+INVITE_ID = re.sub(r'[^a-z0-9_.-]', '', (os.environ.get('INVITE_IDENTIFIANT') or 'invite').strip().lower()) or 'invite'
+if INVITE_ID == 'po' or re.fullmatch(r'dev\d+', INVITE_ID): INVITE_ID = 'invite'   # ne jamais detourner un compte existant
+
+def invite_expiration():
+    try: return date.fromisoformat(os.environ.get('INVITE_JUSQU_AU', '').strip())
+    except ValueError: return None
+
+def invite_actif():
+    fin = invite_expiration()
+    return bool(os.environ.get('INVITE_PASSWORD')) and fin is not None and datetime.now(ZoneInfo('Europe/Paris')).date() <= fin
+
+def est_invite(): return session.get('username') == INVITE_ID
+
+def synchroniser_invite():
+    """Recree le compte invite a chaque demarrage (les donnees sont videes a chaque mise en veille)."""
+    u = User.query.filter_by(username=INVITE_ID).first()
+    if invite_actif():
+        if not u:
+            u = User(username=INVITE_ID, role='po', nom_complet='Invité (Product Owner)'); db.session.add(u)
+        u.role = 'po'; u.set_password(os.environ['INVITE_PASSWORD'])
+    elif u:
+        db.session.delete(u)
+    db.session.commit()
 
 with app.app_context():
     init_db()
@@ -477,6 +505,10 @@ def verifier_instance():
     """Si l'appli a redemarre sur une base neuve (mise a jour, mise en veille), la session ouverte
     pointe vers des donnees qui n'existent plus : on l'explique au lieu d'afficher des erreurs."""
     if 'user_id' in session and request.endpoint not in ('login', 'logout', 'static'):
+        if est_invite() and not invite_actif():
+            session.clear()
+            flash("Ce compte invité a expiré. Contactez Olivier Kleyer pour prolonger l'accès.", 'error')
+            return redirect(url_for('login'))
         if session.get('instance') != get_projet().instance_id:
             session.clear()
             flash("L'application a redémarré (mise à jour, ou mise en veille après 15 minutes sans activité) : "
@@ -494,7 +526,7 @@ def contexte():
     if 'user_id' not in session: return {}
     p = get_projet()
     nats = natures(p)
-    return {'projet': p, 'est_po': est_po(), 'STATUTS': STATUTS, 'PRIORITES': PRIORITES,
+    return {'projet': p, 'est_po': est_po(), 'est_invite': est_invite(), 'invite_fin': invite_expiration(), 'STATUTS': STATUTS, 'PRIORITES': PRIORITES,
             'nb_non_lus': messages_non_lus(),
             'parcours': parcours(p), 'NATURES': nats, 'etat_backlog': etat_backlog, 'PERSONNES': personnes(),
             'court': lambda u: next((x['court'] for x in personnes() if x['id'] == u), u),
@@ -574,6 +606,9 @@ def login():
             flash('Trop de tentatives. Réessayez dans quelques minutes.', 'error')
             return render_template('login.html')
         u = User.query.filter_by(username=request.form.get('username', '').strip().lower()).first()
+        if request.form.get('username', '').strip().lower() == INVITE_ID and os.environ.get('INVITE_PASSWORD') and not invite_actif():
+            flash("Ce compte invité a expiré. Contactez Olivier Kleyer pour prolonger l'accès.", 'error')
+            return render_template('login.html')
         if u and u.check_password(request.form.get('password', '')):
             login_attempts[ip] = {'count': 0, 'locked_until': None}
             session.permanent = True
@@ -725,7 +760,7 @@ RACI_LIBELLES = {'R': 'R · Responsible (réalise)', 'A': 'A · Accountable (ren
 
 def personnes():
     """Comptes pouvant porter un role RACI ou une tache : po puis dev1..dev10"""
-    us = User.query.all()
+    us = [u for u in User.query.all() if u.username != INVITE_ID]
     us.sort(key=lambda u: (u.role != 'po', int(''.join(c for c in u.username if c.isdigit()) or 0), u.username))
     return [{'id': u.username, 'court': u.prenom or u.username,
              'label': '{} – {}'.format(u.username, u.prenom) if u.prenom else u.username} for u in us]
@@ -1398,12 +1433,12 @@ def criteres_defaut(quoi):
 @app.route('/admin/users')
 @po_requis
 def admin_users():
-    return render_template('admin_users.html', users=User.query.order_by(User.id).all())
+    return render_template('admin_users.html', users=User.query.filter(User.username != INVITE_ID).order_by(User.id).all())
 
 @app.route('/admin/prenoms', methods=['POST'])
 @po_requis
 def admin_prenoms():
-    for u in User.query.all():
+    for u in User.query.filter(User.username != INVITE_ID).all():
         if 'prenom_{}'.format(u.id) in request.form:
             u.prenom = request.form.get('prenom_{}'.format(u.id), '').strip()[:40]
     db.session.commit()
@@ -1413,6 +1448,9 @@ def admin_prenoms():
 @app.route('/admin/users/<int:uid>/password', methods=['POST'])
 @po_requis
 def change_password(uid):
+    if est_invite():
+        flash('La gestion des comptes n\'est pas disponible avec le compte invité.', 'error')
+        return redirect(url_for('admin_users'))
     u = db.get_or_404(User, uid)
     pw = request.form.get('password', '')
     if len(pw) >= 4:
@@ -1424,6 +1462,9 @@ def change_password(uid):
 @app.route('/admin/reset-passwords', methods=['POST'])
 @po_requis
 def reset_passwords():
+    if est_invite():
+        flash('La gestion des comptes n\'est pas disponible avec le compte invité.', 'error')
+        return redirect(url_for('admin_users'))
     pw = request.form.get('new_password', '').strip()
     if len(pw) < 4:
         flash('Mot de passe trop court (4 caractères minimum)', 'error')

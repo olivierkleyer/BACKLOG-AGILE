@@ -245,6 +245,7 @@ input:disabled,select:disabled,textarea:disabled{background:var(--gray-50);color
       <div class="user-info">
         <strong>{{ session.username }}</strong>
         {{ 'Product Owner' if est_po else "Équipe de développement" }}
+        {% if est_invite and invite_fin %}<br><span class="small">Compte invité valable jusqu'au {{ invite_fin.strftime('%d/%m/%Y') }}</span>{% endif %}
       </div>
       <a href="{{ url_for('logout') }}" class="logout-link">Déconnexion</a>
     </div>
