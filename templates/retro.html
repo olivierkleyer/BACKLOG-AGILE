@@ -28,23 +28,86 @@
 .phase-aide{font-size:13px;margin-top:10px;color:var(--gray-700)}
 .pilot{display:flex;gap:8px;align-items:center;margin-left:auto}
 .pilot form{display:inline}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.zone{background:white;border:1px solid var(--gray-200);border-top:5px solid var(--c);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:180px}
-.zone-h{display:flex;align-items:center;gap:8px}
-.zone-h .ico{font-size:18px;color:var(--c);width:22px;text-align:center}
-.zone-h .nom{font-weight:800;color:var(--navy);font-size:14px}
-.zone-h .nb{margin-left:auto;font-size:11px;color:var(--gray-500);font-family:'DM Mono',monospace}
-.zone .aide{font-size:11.5px;color:var(--gray-500);margin-top:-4px}
-.postit{background:color-mix(in srgb,var(--c) 12%,#fffdf5);border:1px solid color-mix(in srgb,var(--c) 30%,white);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;position:relative}
-.postit.masque{background:repeating-linear-gradient(135deg,var(--gray-100),var(--gray-100) 6px,white 6px,white 12px);color:var(--gray-500);font-style:italic;font-size:12px;border-color:var(--gray-200)}
-.postit .bas{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--gray-500)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.board.z4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zone{scroll-margin-top:16px;background:white;border:1px solid var(--gray-200);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:180px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.zone-h{display:flex;align-items:center;gap:10px}
+.zone-h .ico{width:12px;height:12px;border-radius:50%;background:var(--c);flex-shrink:0}
+.zone-h .nom{font-weight:800;color:var(--c);font-size:19px;letter-spacing:-.01em}
+.zone-h .en{font-size:13px;color:var(--gray-500)}
+.zone-h .nb{margin-left:auto;font-size:12px;color:var(--gray-500);font-family:'DM Mono',monospace}
+.zone .aide{font-size:12.5px;color:var(--gray-500);margin-top:-4px}
+.postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.postit{background:color-mix(in srgb,var(--c) 15%,white);border-radius:4px 4px 14px 4px;padding:11px 12px;font-size:14.5px;line-height:1.38;color:#111827;box-shadow:0 4px 10px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:8px;min-height:84px}
+.postit .pt{cursor:zoom-in;word-wrap:break-word}
+.postit.masque{background:repeating-linear-gradient(135deg,var(--gray-100),var(--gray-100) 6px,white 6px,white 12px);color:var(--gray-500);font-style:italic;font-size:12.5px;box-shadow:none;border:1px dashed var(--gray-300);min-height:0;grid-column:1/-1}
+.postit .bas{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:11px;color:var(--gray-500)}
 .postit .bas form{display:inline}
-.vote{border:1.5px solid var(--blue);background:white;color:var(--blue);border-radius:99px;padding:2px 9px;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.vote{border:1.5px solid var(--blue);background:white;color:var(--blue);border-radius:99px;padding:3px 10px;font:700 11.5px 'DM Sans',sans-serif;cursor:pointer;min-height:28px}
 .vote.mine{background:var(--blue);color:white}
 .vote:disabled{opacity:.4;cursor:default}
-.nbv{font-family:'DM Mono',monospace;font-weight:700;color:var(--navy);background:white;border-radius:6px;padding:1px 6px;margin-left:auto}
+.nbv{font-family:'DM Mono',monospace;font-weight:700;color:var(--navy);background:white;border-radius:6px;padding:1px 7px;margin-left:auto}
 .add-postit textarea{min-height:44px;font-size:13px}
 .add-postit button{margin-top:6px}
+.m-only{display:none!important}
+.m-add,.zone-back,.zone-tabs{display:none}
+.m-add{height:52px;border-radius:14px;border:0;background:var(--navy);color:white;font:800 15px 'DM Sans',sans-serif;cursor:pointer}
+/* Feuilles plein ecran : post-it en grand et saisie */
+.sheet{position:fixed;inset:0;z-index:400;background:#eef1f6;display:flex;flex-direction:column;gap:14px;padding:16px 16px 22px}
+.sheet-h{display:flex;align-items:center;gap:10px;max-width:900px;width:100%;margin:0 auto}
+.sheet-h .t{display:flex;flex-direction:column;line-height:1.25}
+.sheet-h .t b{font-size:16px;color:var(--c,var(--navy))}
+.sheet-h .t span{font-size:12px;color:var(--gray-500)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--gray-200);background:white;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);font:800 15px 'DM Sans',sans-serif;flex-shrink:0}
+.zoom-ctl{margin-left:auto;display:flex;gap:4px;background:white;border:1px solid var(--gray-200);border-radius:12px;padding:3px}
+.zoom-ctl button{width:42px;height:38px;border:0;border-radius:9px;background:transparent;font:700 14px 'DM Sans',sans-serif;color:var(--navy);cursor:pointer}
+.zoom-ctl button+button{background:#eef1f6;font-size:19px;font-weight:800}
+.big-card{flex:1;min-height:0;overflow:auto;max-width:900px;width:100%;margin:0 auto;background:color-mix(in srgb,var(--c) 15%,white);border-radius:8px 8px 28px 8px;padding:26px 22px;box-shadow:0 10px 24px rgba(15,23,42,.10);display:flex;flex-direction:column;gap:14px}
+.big-card .txt{font-weight:600;line-height:1.3;color:#111827;font-size:var(--pz,32px);word-wrap:break-word}
+.big-card .meta{margin-top:auto;font-size:13px;color:var(--gray-700)}
+.sheet-f{display:flex;gap:10px;max-width:900px;width:100%;margin:0 auto}
+.sheet-f .main-btn{flex:1;height:56px;border-radius:14px;border:0;background:var(--blue);color:white;font:800 16px 'DM Sans',sans-serif;cursor:pointer}
+.sheet-f .main-btn.off{background:white;color:var(--blue);border:2px solid var(--blue)}
+.sheet-f .ib{width:56px;height:56px;border-radius:14px}
+.zchoix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:900px;width:100%;margin:0 auto}
+.zchoix label{height:48px;border-radius:12px;border:1px solid var(--gray-200);background:white;color:var(--c);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.zchoix input{position:absolute;opacity:0;pointer-events:none}
+.zchoix label:has(input:checked){border:2px solid var(--c);background:color-mix(in srgb,var(--c) 15%,white)}
+.big-card textarea{flex:1;min-height:120px;resize:none;border:0!important;box-shadow:none!important;background:transparent;font:600 28px/1.3 'DM Sans',sans-serif;font-size:var(--pz,28px)!important;color:#111827;padding:0;outline:none}
+.big-card .cpt{font-size:12px;color:var(--gray-700);text-align:right}
+@media(max-width:768px){
+  .m-only{display:flex!important}
+  .d-only{display:none!important}
+  .board,.board.z4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .zone{padding:12px;border-radius:16px;min-height:0;gap:8px;cursor:pointer}
+  .zone{scroll-margin-top:124px}
+  .zone-h .nom{font-size:16px}
+  .zone-h .en{display:none}
+  .board.zoomed .zone-h .en{display:inline;font-size:14px}
+  .zone .aide,.zone .add-postit,.zone .m-add,.zone .zone-back{display:none!important}
+  .postits{grid-template-columns:1fr;gap:6px}
+  .postit{font-size:12px;padding:8px;min-height:0;box-shadow:none}
+  .postit .bas{display:none}
+  .postits>.postit:nth-child(n+3){display:none}
+  .m-agrandir{font-size:12px;font-weight:700;color:var(--c);margin-top:auto}
+  .board.zoomed{grid-template-columns:1fr;padding-bottom:84px}
+  .board.zoomed .zone:not(.open){display:none}
+  .board.zoomed .zone{cursor:default;padding:16px;gap:12px}
+  .board.zoomed .zone-h .nom{font-size:28px}
+  .board.zoomed .zone .aide{display:block!important;font-size:14px}
+  .board.zoomed .zone .zone-back{display:inline-flex!important;align-self:flex-start;gap:6px;align-items:center;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--gray-200);background:white;font:700 13px 'DM Sans',sans-serif;color:var(--navy)}
+  .board.zoomed .zone .m-add{display:block!important}
+  .board.zoomed .m-agrandir{display:none!important}
+  .board.zoomed .postits>.postit{display:flex}
+  .board.zoomed .postit{font-size:18px;padding:14px;gap:10px;box-shadow:0 4px 10px rgba(15,23,42,.08)}
+  .board.zoomed .postit .bas{display:flex;font-size:12px}
+  .board.zoomed .vote{min-height:44px;padding:0 16px;font-size:14px}
+  .zone-tabs{display:none!important}
+  .board.zoomed~.zone-tabs{display:grid!important;position:fixed;left:0;right:0;bottom:0;z-index:300;background:white;border-top:1px solid var(--gray-200);padding:10px 12px 18px;gap:6px;grid-template-columns:repeat(var(--nz),minmax(0,1fr))}
+  .zone-tabs button{height:48px;border-radius:12px;border:0;background:var(--gray-100);color:var(--c);font:700 13px 'DM Sans',sans-serif}
+  .zone-tabs button.on{background:color-mix(in srgb,var(--c) 18%,white)}
+  .sheet{padding:14px 14px 20px}
+}
 .boat{width:100%;max-width:760px;height:auto;display:block;margin:0 auto 12px;border-radius:12px}
 .act-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px 130px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-100)}
 .act-form{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px auto;gap:8px;align-items:center;margin-bottom:10px}
@@ -134,37 +197,82 @@
 </svg>
 {% endif %}
 
-<div class="board">
+<p class="small muted m-only" style="margin:0 0 8px">Touchez une zone pour l'agrandir, puis un post-it pour le lire en grand.</p>
+<div class="board{% if T.zones|length == 4 %} z4{% endif %}" id="board">
   {% for z in T.zones %}{% set code = z[0] %}{% set items = r.postits|selectattr('zone','equalto',code)|list %}
-  <div class="zone" id="zone-{{ code }}" style="--c:{{ z[3] }}">
-    <div class="zone-h"><span class="ico">{{ z[4]|safe }}</span><span class="nom">{{ z[1] }}</span><span class="nb">{{ items|length }}</span></div>
+  <section class="zone" id="zone-{{ code }}" data-zone="{{ code }}" data-nom="{{ z[1] }}" style="--c:{{ z[3] }}">
+    <button type="button" class="zone-back j-overview">&#8249; Vue d'ensemble</button>
+    <div class="zone-h"><span class="ico" aria-hidden="true"></span><span class="nom">{{ z[1].split(' (')[0] }}</span>{% if ' (' in z[1] %}<span class="en">{{ z[1].split(' (')[1].rstrip(')') }}</span>{% endif %}<span class="nb">{{ items|length }}</span></div>
     <div class="aide">{{ z[2] }}</div>
+    <div class="postits">
     {% set ns = namespace(masques=0) %}
-    {% for x in items|sort(attribute='id') if r.phase < 2 %}
+    {% if r.phase < 2 %}
+    {% for x in items|sort(attribute='id') %}
       {% if r.phase == 0 and x.auteur != moi %}{% set ns.masques = ns.masques + 1 %}{% else %}
-      <div class="postit">{{ x.texte }}
+      <div class="postit" data-id="{{ x.id }}"><span class="pt j-zoom">{{ x.texte }}</span>
         <div class="bas">{% if not r.anonyme %}<span>{{ court(x.auteur) }}</span>{% elif x.auteur == moi %}<span>vous</span>{% endif %}
           {% if est_po or x.auteur == moi %}<form method="post" action="{{ url_for('postit_supprimer', pid=x.id) }}" style="margin-left:auto"><button class="btn-link" title="Supprimer">&#10005;</button></form>{% endif %}</div></div>
       {% endif %}
     {% endfor %}
-    {% if r.phase < 2 and ns.masques %}<div class="postit masque">{{ ns.masques }} post-it{{ 's' if ns.masques > 1 }} d'autres participants, masqué{{ 's' if ns.masques > 1 }} jusqu'à la révélation</div>{% endif %}
-    {% if r.phase >= 2 %}
+    {% if ns.masques %}<div class="postit masque">{{ ns.masques }} post-it{{ 's' if ns.masques > 1 }} d'autres participants, masqué{{ 's' if ns.masques > 1 }} jusqu'à la révélation</div>{% endif %}
+    {% else %}
       {% for x in items|sort(attribute='id')|sort(reverse=True, attribute='nb_votes') %}{% set mine = x.votes.count(moi) %}
-      <div class="postit" data-id="{{ x.id }}">{{ x.texte }}
+      <div class="postit" data-id="{{ x.id }}" data-mine="{{ mine }}" data-nb="{{ x.votes|length }}"><span class="pt j-zoom">{{ x.texte }}</span>
         <div class="bas">{% if not r.anonyme %}<span>{{ court(x.auteur) }}</span>{% endif %}
           {% if r.phase == 2 %}<button type="button" class="vote j-vote {{ 'mine' if mine }}" data-mine="{{ mine }}" title="Voter pour ce sujet">&#9650; voter</button>{% if mine %}<button type="button" class="vote j-unvote" title="Retirer un de vos votes">&#8722;</button>{% endif %}{% endif %}
           {% if r.phase == 3 %}<button type="button" class="vote j-action" data-texte="{{ x.texte }}" data-id="{{ x.id }}">&#10140; action</button>{% endif %}
           <span class="nbv" title="Votes">{{ x.votes|length }}</span></div></div>
       {% endfor %}
     {% endif %}
+    </div>
+    <span class="m-agrandir m-only">Agrandir &#8250;</span>
     {% if r.phase <= 1 %}
+    <button type="button" class="m-add j-compose" data-zone="{{ code }}">+ Ajouter un post-it</button>
     <form class="add-postit" method="post" action="{{ url_for('retro_postit', n=n) }}"><input type="hidden" name="zone" value="{{ code }}">
       <textarea name="texte" placeholder="Nouveau post-it…" required maxlength="300"></textarea>
       <button class="btn btn-ghost btn-sm">Coller le post-it</button></form>
     {% endif %}
-  </div>
+  </section>
   {% endfor %}
 </div>
+<nav class="zone-tabs" aria-label="Zones" style="--nz:{{ T.zones|length }}">
+  {% for z in T.zones %}<button type="button" class="j-tab" data-zone="{{ z[0] }}" style="--c:{{ z[3] }}">{{ z[1].split(' (')[0] }}</button>{% endfor %}
+</nav>
+
+<div class="sheet" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-zone">
+  <div class="sheet-h">
+    <button type="button" class="ib j-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="t"><b id="v-zone"></b><span id="v-pos"></span></div>
+    <div class="zoom-ctl"><button type="button" class="j-pz" data-d="-4" aria-label="Réduire le texte">A&#8722;</button><button type="button" class="j-pz" data-d="4" aria-label="Agrandir le texte">A+</button></div>
+  </div>
+  <div class="big-card"><p class="txt" id="v-txt"></p><span class="meta" id="v-meta"></span></div>
+  <div class="sheet-f">
+    <button type="button" class="ib" id="v-prev" aria-label="Post-it précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    {% if r.phase == 2 %}<button type="button" class="main-btn" id="v-vote"></button>{% else %}<span style="flex:1"></span>{% endif %}
+    <button type="button" class="ib" id="v-next" aria-label="Post-it suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div>
+
+{% if r.phase <= 1 %}
+<div class="sheet" id="composer" hidden role="dialog" aria-modal="true" aria-labelledby="c-titre">
+  <form method="post" action="{{ url_for('retro_postit', n=n) }}" style="display:contents">
+  <div class="sheet-h">
+    <button type="button" class="ib j-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="t"><b id="c-titre">Nouveau post-it</b><span>{{ PHASES[r.phase] }}{% if r.anonyme %} · anonyme{% endif %}</span></div>
+    <div class="zoom-ctl"><button type="button" class="j-pz" data-d="-4" aria-label="Réduire le texte">A&#8722;</button><button type="button" class="j-pz" data-d="4" aria-label="Agrandir le texte">A+</button></div>
+  </div>
+  <div class="zchoix" role="radiogroup" aria-label="Zone">
+    {% for z in T.zones %}<label style="--c:{{ z[3] }}"><input type="radio" name="zone" value="{{ z[0] }}" required>{{ z[1].split(' (')[0] }}</label>{% endfor %}
+  </div>
+  <div class="big-card" id="c-card">
+    <label for="c-txt" class="small" style="font-weight:700;color:var(--gray-700)">Votre idée (une par post-it)</label>
+    <textarea id="c-txt" name="texte" required maxlength="300" placeholder="Écrivez ici…"></textarea>
+    <span class="cpt"><span id="c-cpt">0</span> / 300</span>
+  </div>
+  <div class="sheet-f"><button class="main-btn" style="background:var(--navy)">Coller le post-it</button></div>
+  </form>
+</div>
+{% endif %}
 
 {% if r.phase >= 3 %}
 <div class="card" id="actions" style="margin-top:20px">
@@ -250,9 +358,117 @@ document.querySelectorAll('.j-roti').forEach(function(b){
     });
   });
 });
+// ---- Zoom (telephone), post-it en grand, saisie en grand ----
+var board = document.getElementById('board');
+var mobile = window.matchMedia('(max-width:768px)');
+var PZ = mobile.matches ? 32 : 48; try { PZ = +localStorage.getItem('retro_pz') || PZ; } catch (e) {}
+function appliquerPz(){ document.querySelectorAll('.sheet').forEach(function(sh){ sh.style.setProperty('--pz', PZ + 'px'); }); }
+document.querySelectorAll('.j-pz').forEach(function(b){
+  b.addEventListener('click', function(){ PZ = Math.min(52, Math.max(18, PZ + (+b.dataset.d))); try { localStorage.setItem('retro_pz', PZ); } catch (e) {} appliquerPz(); });
+});
+appliquerPz();
+function ouvrirZone(code){
+  if (!board) return;
+  var z = document.getElementById('zone-' + code); if (!z) return;
+  board.querySelectorAll('.zone').forEach(function(x){ x.classList.toggle('open', x === z); });
+  board.classList.add('zoomed');
+  document.querySelectorAll('.j-tab').forEach(function(t){ t.classList.toggle('on', t.dataset.zone === code); });
+  history.replaceState(null, '', '#zone-' + code);
+  z.scrollIntoView({block: 'start'});
+}
+function vueEnsemble(){
+  if (!board) return;
+  board.classList.remove('zoomed'); board.querySelectorAll('.zone').forEach(function(x){ x.classList.remove('open'); });
+  history.replaceState(null, '', location.pathname + location.search);
+  board.scrollIntoView({block: 'start'}); window.scrollBy(0, -120);
+}
+if (board) board.querySelectorAll('.zone').forEach(function(z){
+  z.addEventListener('click', function(e){
+    if (mobile.matches && !board.classList.contains('zoomed') && !e.target.closest('form,button')) ouvrirZone(z.dataset.zone);
+  });
+});
+document.querySelectorAll('.j-overview').forEach(function(b){ b.addEventListener('click', vueEnsemble); });
+document.querySelectorAll('.j-tab').forEach(function(b){ b.addEventListener('click', function(){ ouvrirZone(b.dataset.zone); }); });
+
+var viewer = document.getElementById('viewer'), vListe = [], vIdx = 0, vZone = null;
+function montrer(i){
+  vIdx = (i + vListe.length) % vListe.length;
+  var p = vListe[vIdx];
+  document.getElementById('v-txt').textContent = p.querySelector('.pt').textContent;
+  document.getElementById('v-pos').textContent = 'Post-it ' + (vIdx + 1) + ' sur ' + vListe.length;
+  var nb = p.dataset.nb, meta = [];
+  var aut = p.querySelector('.bas > span:not(.nbv)'); if (aut) meta.push(aut.textContent);
+  if (nb !== undefined) meta.push(nb + ' vote' + (+nb > 1 ? 's' : ''));
+  document.getElementById('v-meta').textContent = meta.join(' · ');
+  var vb = document.getElementById('v-vote');
+  if (vb) { var m = +p.dataset.mine; vb.textContent = m ? '✓ Voté · retirer mon vote' : '+ Voter pour ce sujet'; vb.classList.toggle('off', !m); }
+  history.replaceState(null, '', '#zone-' + vZone.dataset.zone + '/p' + p.dataset.id);
+}
+function ouvrirViewer(p){
+  vZone = p.closest('.zone');
+  vListe = Array.prototype.slice.call(vZone.querySelectorAll('.postit[data-id]'));
+  viewer.style.setProperty('--c', getComputedStyle(vZone).getPropertyValue('--c'));
+  document.getElementById('v-zone').textContent = vZone.dataset.nom;
+  viewer.hidden = false; document.body.style.overflow = 'hidden';
+  montrer(vListe.indexOf(p));
+}
+function fermerSheets(){
+  document.querySelectorAll('.sheet').forEach(function(sh){ sh.hidden = true; });
+  document.body.style.overflow = '';
+  if (vZone && board.classList.contains('zoomed')) history.replaceState(null, '', '#zone-' + vZone.dataset.zone);
+  else if (vZone) history.replaceState(null, '', location.pathname + location.search);
+}
+document.querySelectorAll('.j-zoom').forEach(function(t){
+  t.addEventListener('click', function(e){
+    if (mobile.matches && !board.classList.contains('zoomed')) return; // 1er toucher : agrandir la zone
+    e.stopPropagation(); ouvrirViewer(t.closest('.postit'));
+  });
+});
+document.querySelectorAll('.j-close').forEach(function(b){ b.addEventListener('click', fermerSheets); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && document.querySelector('.sheet:not([hidden])')) fermerSheets();
+});
+if (viewer) {
+  document.getElementById('v-prev').addEventListener('click', function(){ montrer(vIdx - 1); });
+  document.getElementById('v-next').addEventListener('click', function(){ montrer(vIdx + 1); });
+  var x0 = null;
+  viewer.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+  viewer.addEventListener('touchend', function(e){
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) montrer(vIdx + (dx < 0 ? 1 : -1));
+  });
+  var vb = document.getElementById('v-vote');
+  if (vb) vb.addEventListener('click', function(){
+    var p = vListe[vIdx];
+    api('/api/postit/' + p.dataset.id + '/vote', +p.dataset.mine ? {retirer: true} : {}).then(function(){ location.reload(); })
+      .catch(function(e){ alert((e && e.erreur) || 'Vote impossible.'); });
+  });
+}
+var composer = document.getElementById('composer');
+if (composer) {
+  var ct = document.getElementById('c-txt');
+  ct.addEventListener('input', function(){ document.getElementById('c-cpt').textContent = ct.value.length; });
+  composer.querySelectorAll('input[name=zone]').forEach(function(i){
+    i.addEventListener('change', function(){ document.getElementById('c-card').style.setProperty('--c', i.closest('label').style.getPropertyValue('--c')); });
+  });
+  document.querySelectorAll('.j-compose').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = composer.querySelector('input[value="' + b.dataset.zone + '"]'); i.checked = true; i.dispatchEvent(new Event('change'));
+      composer.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function(){ ct.focus(); }, 50);
+    });
+  });
+}
+// Etat restaure apres rechargement : #zone-<code> (zone agrandie) et /p<id> (post-it en grand)
+(function(){
+  var m = /^#zone-([a-z]+)(?:\/p(\d+))?$/.exec(location.hash); if (!m) return;
+  if (mobile.matches) ouvrirZone(m[1]);
+  if (m[2]) { var p = document.querySelector('.postit[data-id="' + m[2] + '"]'); if (p) ouvrirViewer(p); }
+})();
+
 // Vue partagee : rechargement quand un autre participant agit (sauf pendant une saisie)
 setInterval(function(){
   if (enCours || document.hidden) return;
+  if (composer && !composer.hidden && document.getElementById('c-txt').value) return;
   var a = document.activeElement;
   if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type === 'text')) && a.value) return;
   fetch('/api/retro/' + N + '/version').then(function(r){ return r.json(); }).then(function(j){ if (j.v !== VERSION) location.reload(); }).catch(function(){});

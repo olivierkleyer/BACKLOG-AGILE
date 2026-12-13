@@ -246,7 +246,7 @@ with sync_playwright() as pw:
         for _ in range(1):
             po.locator('form[action$="/phase"] button.btn-primary').click(); po.wait_for_load_state()
         f = po.locator('form.add-postit').first; f.locator('textarea, input[type=text]').first.fill('Simulateur indisponible'); f.locator('button').click(); po.wait_for_load_state()
-        dev.goto(U + '/retro?sprint=1'); f = dev.locator('form.add-postit').first; f.locator('textarea, input[type=text]').first.fill('Bonne entraide'); f.locator('button').click(); dev.wait_for_load_state()
+        dev.goto(U + '/retro?sprint=1'); dev.locator('.zone').first.click(); dev.locator('.zone.open .j-compose').click(); dev.fill('#c-txt', 'Bonne entraide'); dev.click('#composer button.main-btn'); dev.wait_for_load_state()  # telephone : zone agrandie puis saisie en grand
         po.reload(); po.locator('form[action$="/phase"] button.btn-primary').click(); po.wait_for_load_state()
         po.locator('.j-vote').first.click(); po.wait_for_timeout(600)
         po.reload(); po.locator('form[action$="/phase"] button.btn-primary').click(); po.wait_for_load_state()
